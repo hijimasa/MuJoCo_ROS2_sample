@@ -7,3 +7,6 @@
 [submodule "colcon_ws/src/topic_based_ros2_control"]
 	path = colcon_ws/src/topic_based_ros2_control
 	url = https://github.com/hijimasa/topic_based_ros2_control.git
+[submodule "colcon_ws/src/mujoco_ros2_sim"]
+	path = colcon_ws/src/mujoco_ros2_sim
+	url = https://github.com/hijimasa/mujoco_ros2_sim
