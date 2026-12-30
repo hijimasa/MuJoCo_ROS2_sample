@@ -56,6 +56,12 @@ def generate_launch_description():
         package='controller_manager',
         executable='ros2_control_node',
         parameters=[params, robot_controllers],
+        # The simulator publishes /<robot>/joint_states itself and the hardware
+        # (topic_based_ros2_control) reads it. In this namespace joint_state_broadcaster
+        # would publish to the same name, and the hardware would read its own states back
+        # in place of the simulator's. The rule names the broadcaster's node, so the
+        # hardware's subscription stays where it is.
+        ros_arguments=['-r', 'joint_state_broadcaster:joint_states:=controller_joint_states'],
         output={
             'stdout': 'screen',
             'stderr': 'screen',
