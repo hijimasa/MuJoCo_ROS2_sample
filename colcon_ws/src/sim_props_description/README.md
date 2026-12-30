@@ -6,6 +6,7 @@ prop はどれも URDF エンティティなので、ロボットと同じよう
 reset でき、`get_entities` にも並びます。
 
 ```bash
+ros2 launch sim_props_description spawn_prop.launch.py prop:=obstacles
 ros2 launch sim_props_description spawn_prop.launch.py prop:=weeds
 ros2 launch sim_props_description spawn_prop.launch.py prop:=magnetic_course
 ros2 launch sim_props_description spawn_prop.launch.py prop:=gnss_canyon
@@ -16,6 +17,7 @@ ros2 launch sim_props_description spawn_prop.launch.py prop:=gnss_canyon
 
 | prop | 何のため | 置かれるもの |
 |---|---|---|
+| `obstacles` | LiDAR・カメラに映る普通の障害物 | 原点のまわり x=0〜8 / y=±3 に色付きの箱 6 個と柱 4 本 |
 | `weeds` | LiDAR には映るが衝突しない物体 (`sensor_only`) | x=1.5〜4.0 / y=±0.9 に草 56 株 (草丈 0.45〜0.75 m) |
 | `magnetic_course` | 磁気ラインセンサ (`magnetic_guide`) | 1 周 約21 m の楕円コース + マーカ 3 箇所 |
 | `gnss_canyon` | GNSS の劣化 (`gnss_sky_view` / `gnss`) | 幅 4 m・高さ 12 m のビル街 (x=4〜26、横道 2 本) |

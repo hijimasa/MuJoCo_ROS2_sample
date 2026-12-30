@@ -3,6 +3,7 @@
 prop は URDF エンティティなので、get_entities に並び、delete_entity で消せ、
 reset_simulation (SCOPE_SPAWNED) で片付く。
 
+  ros2 launch sim_props_description spawn_prop.launch.py prop:=obstacles
   ros2 launch sim_props_description spawn_prop.launch.py prop:=weeds
   ros2 launch sim_props_description spawn_prop.launch.py prop:=magnetic_course
   ros2 launch sim_props_description spawn_prop.launch.py prop:=gnss_canyon
@@ -27,7 +28,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument(
             'prop', default_value='weeds',
-            description='urdf/<prop>.urdf: weeds | magnetic_course | gnss_canyon'),
+            description='urdf/<prop>.urdf: obstacles | weeds | magnetic_course | gnss_canyon'),
         DeclareLaunchArgument('name', default_value='',
                               description="エンティティ名。空なら URDF の robot 名"),
         DeclareLaunchArgument('x', default_value='0.0'),

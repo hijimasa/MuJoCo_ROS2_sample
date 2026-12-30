@@ -2,6 +2,8 @@
 English | [日本語](README-ja.md)
 
 ## Overview
+![A diffbot driven between obstacles, with its LiDAR scan and camera picture](doc/drive.gif)
+
 A sample workspace for [mujoco_ros2_sim](https://github.com/hijimasa/mujoco_ros2_sim), a MuJoCo
 simulator for ROS 2. It drives a differential-drive robot (diffbot) through ros2_control and
 lets you try its LiDAR, cameras, magnetic line sensor and GNSS receiver.
@@ -83,7 +85,19 @@ With the three terminals of [Usage](#usage) running, put a prop into the world f
 terminal. The props are in `sim_props_description`; each is a URDF entity, so it is listed by
 `get_entities` and removed by `delete_entity`.
 
+### Obstacles for the LiDAR and the camera
+
+```
+ros2 launch sim_props_description spawn_prop.launch.py prop:=obstacles
+```
+
+Coloured boxes and pillars around the starting point: something for `/diffbot/lidar_link/scan`
+and `/diffbot/camera_link/image_raw` to see, and to drive around. (The animation at the top of
+this page is this prop.)
+
 ### Objects the LiDAR sees and the robot does not hit
+
+![The robot drives through weeds that its LiDAR sees](doc/weeds.gif)
 
 ```
 ros2 launch sim_props_description spawn_prop.launch.py prop:=weeds
@@ -95,6 +109,8 @@ They are shapes with `<collision_material><sensor_only value="true"/>`: the sens
 them, contacts do not.
 
 ### Magnetic line sensor
+
+![The robot follows a magnetic tape](doc/magnetic.gif)
 
 ```
 ros2 launch sim_props_description spawn_prop.launch.py prop:=magnetic_course
@@ -116,6 +132,8 @@ over. How to make a course of your own is in
 
 ### GNSS in an urban canyon
 
+![The fix degrades as the robot drives between buildings](doc/gnss.gif)
+
 ```
 ros2 launch sim_props_description spawn_prop.launch.py prop:=gnss_canyon
 ```
@@ -134,6 +152,8 @@ NMEA driver. For 8 seconds after the spawn the fix is an RTK Float even under an
 (the carrier locks are counted).
 
 ## Servo model demo
+
+![An ideal servo and a cheap one given the same command](doc/servo.gif)
 
 A cheap servo's gear friction and backlash (`<servo_model>` in the URDF) beside an ideal servo:
 

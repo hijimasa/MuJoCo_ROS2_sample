@@ -2,6 +2,8 @@
 [English](README.md) | 日本語
 
 ## 概要
+![障害物のあいだを走る diffbot と、その LiDAR のスキャン・カメラ画像](doc/drive.gif)
+
 [mujoco_ros2_sim](https://github.com/hijimasa/mujoco_ros2_sim)（MuJoCo を ROS 2 につなぐシミュレータ）を動かしてみるための
 サンプルです。差動二輪ロボット（diffbot）を ros2_control で走らせ、LiDAR・カメラ・磁気ラインセンサ・GNSS 受信機を試せます。
 
@@ -76,7 +78,18 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 [使用方法](#使用方法) の 3 つの端末を立ち上げてから、別の端末で置物（prop）を置きます。prop は
 `sim_props_description` にあり、どれも URDF エンティティなので `get_entities` に並び、`delete_entity` で消せます。
 
+### LiDAR とカメラに映る障害物
+
+```
+ros2 launch sim_props_description spawn_prop.launch.py prop:=obstacles
+```
+
+スポーン位置のまわりに、色の付いた箱と柱が並びます。`/diffbot/lidar_link/scan` と
+`/diffbot/camera_link/image_raw` に映り、そのあいだを走れます（このページの最初の動画がこの置物です）。
+
 ### LiDAR には映るが、ぶつからない物体
+
+![LiDAR に映る草の中をロボットが通り抜ける](doc/weeds.gif)
 
 ```
 ros2 launch sim_props_description spawn_prop.launch.py prop:=weeds
@@ -88,6 +101,8 @@ ros2 launch sim_props_description spawn_prop.launch.py prop:=weeds
 すり抜けの正体は `<collision_material><sensor_only value="true"/>` で、その形状はセンサの光線にだけ当たり、接触には入りません。
 
 ### 磁気ラインセンサ
+
+![磁気テープを追って走る](doc/magnetic.gif)
 
 ```
 ros2 launch sim_props_description spawn_prop.launch.py prop:=magnetic_course
@@ -107,6 +122,8 @@ ros2 topic echo /diffbot/magnetic_guide_link/magnetic_guide
 
 ### ビル街での GNSS
 
+![ビルのあいだで測位の等級が落ちる](doc/gnss.gif)
+
 ```
 ros2 launch sim_props_description spawn_prop.launch.py prop:=gnss_canyon
 ```
@@ -123,6 +140,8 @@ ros2 topic echo /diffbot/gnss_antenna_link/extended_fix --field status
 スポーンしてから 8 秒は、開けた場所でも RTK Float です（搬送波のロックを数えているため）。
 
 ## サーボモデルのデモ
+
+![理想的なサーボと安いサーボに同じ指令を与える](doc/servo.gif)
 
 安いサーボのギアの摩擦とバックラッシ（URDF の `<servo_model>`）を、理想的なサーボと並べて見るデモです。
 

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!-- Coloured boxes and pillars around the origin, for the LiDAR and the cameras to see and
+     for the robot to drive around. They are fixed to the world. -->
+<robot name="obstacles">
+  <material name="red"><color rgba="0.85 0.2 0.2 1.0"/></material>
+  <material name="blue"><color rgba="0.2 0.4 0.85 1.0"/></material>
+  <material name="green"><color rgba="0.2 0.7 0.3 1.0"/></material>
+  <material name="yellow"><color rgba="0.95 0.8 0.15 1.0"/></material>
+  <material name="purple"><color rgba="0.6 0.3 0.8 1.0"/></material>
+
+  <link name="world"/>
+  <link name="obstacles_link">
+    <visual><origin xyz="2 1.1 0.3" rpy="0 0 0"/><geometry><box size="0.5 0.5 0.6"/></geometry><material name="red"/></visual>
+    <collision><origin xyz="2 1.1 0.3" rpy="0 0 0"/><geometry><box size="0.5 0.5 0.6"/></geometry></collision>
+    <visual><origin xyz="3.2 -1 0.4" rpy="0 0 0"/><geometry><cylinder radius="0.25" length="0.8"/></geometry><material name="blue"/></visual>
+    <collision><origin xyz="3.2 -1 0.4" rpy="0 0 0"/><geometry><cylinder radius="0.25" length="0.8"/></geometry></collision>
+    <visual><origin xyz="4.8 1.3 0.25" rpy="0 0 0"/><geometry><box size="0.4 1.2 0.5"/></geometry><material name="green"/></visual>
+    <collision><origin xyz="4.8 1.3 0.25" rpy="0 0 0"/><geometry><box size="0.4 1.2 0.5"/></geometry></collision>
+    <visual><origin xyz="1.3 -1.5 0.25" rpy="0 0 0"/><geometry><cylinder radius="0.2" length="0.5"/></geometry><material name="yellow"/></visual>
+    <collision><origin xyz="1.3 -1.5 0.25" rpy="0 0 0"/><geometry><cylinder radius="0.2" length="0.5"/></geometry></collision>
+    <visual><origin xyz="6.5 -0.9 0.45" rpy="0 0 0"/><geometry><box size="0.8 0.4 0.9"/></geometry><material name="purple"/></visual>
+    <collision><origin xyz="6.5 -0.9 0.45" rpy="0 0 0"/><geometry><box size="0.8 0.4 0.9"/></geometry></collision>
+    <visual><origin xyz="6 2.2 0.5" rpy="0 0 0"/><geometry><cylinder radius="0.3" length="1"/></geometry><material name="red"/></visual>
+    <collision><origin xyz="6 2.2 0.5" rpy="0 0 0"/><geometry><cylinder radius="0.3" length="1"/></geometry></collision>
+    <visual><origin xyz="3.6 3 0.35" rpy="0 0 0"/><geometry><box size="1.6 0.3 0.7"/></geometry><material name="blue"/></visual>
+    <collision><origin xyz="3.6 3 0.35" rpy="0 0 0"/><geometry><box size="1.6 0.3 0.7"/></geometry></collision>
+    <visual><origin xyz="8.2 0.9 0.35" rpy="0 0 0"/><geometry><cylinder radius="0.25" length="0.7"/></geometry><material name="green"/></visual>
+    <collision><origin xyz="8.2 0.9 0.35" rpy="0 0 0"/><geometry><cylinder radius="0.25" length="0.7"/></geometry></collision>
+    <visual><origin xyz="0.2 2.4 0.25" rpy="0 0 0"/><geometry><box size="0.5 0.5 0.5"/></geometry><material name="yellow"/></visual>
+    <collision><origin xyz="0.2 2.4 0.25" rpy="0 0 0"/><geometry><box size="0.5 0.5 0.5"/></geometry></collision>
+    <visual><origin xyz="4.2 -2.8 0.3" rpy="0 0 0"/><geometry><box size="2 0.3 0.6"/></geometry><material name="purple"/></visual>
+    <collision><origin xyz="4.2 -2.8 0.3" rpy="0 0 0"/><geometry><box size="2 0.3 0.6"/></geometry></collision>
+  </link>
+  <joint name="obstacles_fixed" type="fixed"><parent link="world"/><child link="obstacles_link"/></joint>
+</robot>
