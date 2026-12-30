@@ -1,0 +1,17 @@
+MuJoCo_ROS2_sample
+Copyright 2026 Masaaki Hijikata
+
+Licensed under the Apache License, Version 2.0 (see LICENSE), except where a package's
+package.xml states another license.
+
+The following were taken from Unity_ROS2_sample
+(https://github.com/REACT-ROBOT/Unity_ROS2_sample, Apache License 2.0) and adapted:
+
+  - colcon_ws/src/diffbot_description, sim_props_description, servo_demo_description
+    (MIT License, as their package.xml states)
+  - colcon_ws/src/mujoco_diffbot_sim, from unity_diffbot_sim (MIT License)
+  - colcon_ws/src/velocity_pub
+  - colcon_ws/scripts/start_sim.sh, pause_sim.sh, stop_sim.sh and the files under docker/
+
+The submodules under colcon_ws/src (mujoco_ros2_sim, simulation_interfaces,
+simulation_ros2_utils, topic_based_ros2_control) are separate works under their own licenses.

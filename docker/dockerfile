@@ -1,0 +1,77 @@
+# ROS distro is selectable: humble (Ubuntu 22.04 jammy) and jazzy (24.04 noble).
+# ROS_DISTRO_ARG / UBUNTU_CODENAME are only needed to pick the base image; after
+# FROM everything uses ${ROS_DISTRO}, which the base image already sets, so the
+# two can never drift apart.
+ARG ROS_DISTRO_ARG=humble
+ARG UBUNTU_CODENAME=jammy
+FROM ros:${ROS_DISTRO_ARG}-ros-base-${UBUNTU_CODENAME}
+
+# Arguments
+ARG USER=initial
+ARG GROUP=initial
+ARG UID=1000
+ARG GID=${UID}
+ARG SHELL=/bin/bash
+
+# Replace apt urls.
+# 24.04 (noble) moved the sources out of /etc/apt/sources.list into
+# /etc/apt/sources.list.d/ubuntu.sources (deb822 format), so patch whichever
+# is present rather than assuming either.
+RUN for f in /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do \
+      if [ -f "$f" ]; then \
+        sed -i 's@archive.ubuntu.com@ftp.jaist.ac.jp/pub/Linux@g' "$f"; \
+      fi; \
+    done
+
+# Install packages.
+# libegl-dev / libjpeg-dev: the cameras of mujoco_ros2_sim_sensors. The X11 headers and
+# libpng-dev: the window of mujoco_ros2_sim_gui (GLFW is built from its sources).
+# gps-msgs / nmea-msgs: the GNSS receiver's extended_fix and NMEA topics.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    sudo wget curl unzip git vim \
+    build-essential cmake python3-pip python3-pytest \
+    dbus-x11 libglvnd0 libgl1 libglx0 libegl1 libxext6 libx11-6 \
+    libegl-dev libgl-dev libjpeg-dev libpng-dev \
+    libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev \
+    ros-${ROS_DISTRO}-desktop \
+    ros-${ROS_DISTRO}-ament-cmake ros-${ROS_DISTRO}-angles ros-${ROS_DISTRO}-controller-manager \
+    ros-${ROS_DISTRO}-pluginlib ros-${ROS_DISTRO}-urdf ros-${ROS_DISTRO}-tinyxml2-vendor \
+    ros-${ROS_DISTRO}-xacro ros-${ROS_DISTRO}-realtime-tools ros-${ROS_DISTRO}-control-toolbox \
+    ros-${ROS_DISTRO}-ros2-control ros-${ROS_DISTRO}-ros2-controllers ros-${ROS_DISTRO}-ros-testing \
+    ros-${ROS_DISTRO}-joint-state-publisher ros-${ROS_DISTRO}-robot-state-publisher \
+    ros-${ROS_DISTRO}-teleop-twist-keyboard ros-${ROS_DISTRO}-image-transport-plugins \
+    ros-${ROS_DISTRO}-gps-msgs ros-${ROS_DISTRO}-nmea-msgs \
+  && apt-get clean \
+  && rm -rf /var/lib/apt/lists/*
+
+# Env vars for the nvidia-container-runtime.
+ENV NVIDIA_VISIBLE_DEVICES=all
+ENV NVIDIA_DRIVER_CAPABILITIES=graphics,utility,compute
+
+# Setup users and groups.
+# 24.04 ships a pre-created uid/gid 1000 (ubuntu), which collides with the host
+# user on most desktops; drop it before creating ours.
+RUN if getent passwd ${UID} >/dev/null && [ "$(getent passwd ${UID} | cut -d: -f1)" != "${USER}" ]; then \
+      userdel -r "$(getent passwd ${UID} | cut -d: -f1)" 2>/dev/null || true; \
+    fi \
+  && if getent group ${GID} >/dev/null && [ "$(getent group ${GID} | cut -d: -f1)" != "${GROUP}" ]; then \
+      groupdel "$(getent group ${GID} | cut -d: -f1)" 2>/dev/null || true; \
+    fi \
+  && groupadd --gid ${GID} ${GROUP} \
+  && useradd --gid ${GID} --uid ${UID} -ms ${SHELL} ${USER} \
+  && mkdir -p /etc/sudoers.d \
+  && echo "${USER}:x:${UID}:${UID}:${USER},,,:$HOME:${shell}" >> /etc/passwd \
+  && echo "${USER}:x:${UID}:" >> /etc/group \
+  && echo "${USER} ALL=(ALL) NOPASSWD: ALL" > "/etc/sudoers.d/${USER}" \
+  && chmod 0440 "/etc/sudoers.d/${USER}"
+
+# Switch user to ${USER}
+USER ${USER}
+
+# Switch to user's HOME folder
+WORKDIR /home/${USER}/colcon_ws
+
+RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ~/.bashrc
+RUN echo "source /home/${USER}/colcon_ws/install/setup.sh" >> ~/.bashrc
+
+ENTRYPOINT ["/bin/bash"]
